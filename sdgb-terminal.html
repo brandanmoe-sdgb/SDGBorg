@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050806">
+  <title>SDGB Paranormal Information Terminal</title>
+  <meta name="description" content="Access the South Dakota Ghostbusters community, charity, STEM, vehicles and Sioux Empire service files through an original retro-tech information terminal.">
+  <style>
+    :root {
+      --black: #020503;
+      --panel: #07100b;
+      --panel-hi: #0a1810;
+      --green: #7cff8d;
+      --green-dim: #36b55b;
+      --green-dark: #123c21;
+      --amber: #ffb83e;
+      --red: #ff5349;
+      --cream: #dcebd9;
+      --shadow: 0 0 12px rgba(74, 255, 114, .25), inset 0 0 22px rgba(48, 186, 79, .08);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--green);
+      background:
+        radial-gradient(circle at 50% -20%, rgba(46, 152, 68, .18), transparent 38rem),
+        linear-gradient(135deg, rgba(255,255,255,.018) 25%, transparent 25%) 0 0 / 12px 12px,
+        var(--black);
+      font-family: "Courier New", Courier, monospace;
+      line-height: 1.55;
+      min-height: 100vh;
+      text-shadow: 0 0 7px rgba(124, 255, 141, .42);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+      background: repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0, rgba(0,0,0,.16) 1px, transparent 1px, transparent 4px);
+      mix-blend-mode: multiply;
+    }
+
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px; }
+
+    .shell {
+      width: min(1180px, calc(100% - 28px));
+      margin: 22px auto;
+      border: 3px solid #1d6a32;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #101511, #050806 18%, #030504 82%, #111612);
+      box-shadow: 0 0 0 5px #020302, 0 0 0 8px #263329, 0 24px 80px rgba(0,0,0,.8);
+      overflow: hidden;
+    }
+
+    .hardware-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      color: #91a390;
+      background: linear-gradient(#252d26, #101510);
+      border-bottom: 2px solid #303c32;
+      font: 700 .72rem/1.2 Arial, sans-serif;
+      letter-spacing: .14em;
+      text-shadow: none;
+      text-transform: uppercase;
+    }
+
+    .lamp { width: 12px; height: 12px; border-radius: 50%; background: #263229; border: 1px solid #000; }
+    .lamp.green { background: var(--green); box-shadow: 0 0 10px var(--green); }
+    .lamp.amber { background: var(--amber); box-shadow: 0 0 8px rgba(255,184,62,.75); }
+    .unit-id { margin-left: auto; }
+
+    .screen {
+      margin: clamp(12px, 2vw, 24px);
+      padding: clamp(18px, 4vw, 48px);
+      border: 2px solid var(--green-dim);
+      border-radius: 38px / 22px;
+      background:
+        radial-gradient(ellipse at center, rgba(27, 93, 43, .18), transparent 72%),
+        #020805;
+      box-shadow: var(--shadow), inset 0 0 65px rgba(0,0,0,.88);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .screen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(255,80,80,.018), transparent 33%, rgba(80,120,255,.015));
+    }
+
+    .system-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 13px;
+      border-bottom: 1px dashed var(--green-dark);
+      color: var(--green-dim);
+      font-size: .78rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .status::before { content: "●"; color: var(--green); margin-right: .55rem; animation: blink 1.2s steps(1) infinite; }
+
+    .hero { padding: clamp(50px, 10vw, 110px) 0 clamp(48px, 8vw, 84px); max-width: 940px; }
+
+    .overline { margin: 0 0 18px; color: var(--amber); font-size: .83rem; letter-spacing: .22em; text-transform: uppercase; }
+
+    h1, h2, h3 { margin-top: 0; text-transform: uppercase; }
+    h1 { margin-bottom: 22px; font-size: clamp(2.5rem, 8vw, 6.8rem); line-height: .88; letter-spacing: -.055em; }
+    h1 span { display: block; color: transparent; -webkit-text-stroke: 1px var(--green); text-shadow: 0 0 16px rgba(124,255,141,.35); }
+    h2 { margin-bottom: 12px; font-size: clamp(1.35rem, 3.4vw, 2.35rem); line-height: 1.04; }
+    h3 { margin-bottom: 7px; font-size: 1rem; color: var(--cream); }
+
+    .lead { max-width: 770px; margin: 0 0 32px; color: var(--cream); font-size: clamp(1rem, 2vw, 1.24rem); }
+    .cursor::after { content: "_"; color: var(--green); animation: blink .9s steps(1) infinite; }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 11px 17px;
+      border: 2px solid var(--green-dim);
+      border-radius: 3px;
+      background: #07140b;
+      box-shadow: 4px 4px 0 #12391d, 0 0 12px rgba(74,255,114,.13);
+      color: var(--green);
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: transform .15s ease, background .15s ease;
+    }
+    .button:hover { transform: translate(-1px,-1px); background: #0d2614; }
+    .button.warning { border-color: #995f22; color: var(--amber); box-shadow: 4px 4px 0 #4c2d10; }
+
+    .alert {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 15px;
+      margin: 0 0 26px;
+      padding: 14px 16px;
+      border: 1px solid #864028;
+      background: rgba(92, 28, 16, .22);
+      color: #ffc16a;
+      text-transform: uppercase;
+    }
+    .alert b { color: var(--red); }
+
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
+    .panel {
+      grid-column: span 6;
+      padding: clamp(20px, 3vw, 30px);
+      border: 1px solid var(--green-dark);
+      background: linear-gradient(145deg, rgba(9,29,15,.76), rgba(2,8,5,.88));
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .panel::before { content: attr(data-file); display: block; margin-bottom: 22px; color: var(--green-dim); font-size: .7rem; letter-spacing: .15em; text-transform: uppercase; }
+    .panel.wide { grid-column: 1 / -1; }
+    .panel p { margin: 0; color: #b7d4b8; }
+    .panel p + p { margin-top: 13px; }
+
+    .vehicle-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 13px; margin-top: 22px; }
+    .vehicle { padding: 18px; border: 1px dashed #28673a; background: rgba(2,10,5,.6); }
+    .spec { display: block; color: var(--amber); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
+
+    .quote {
+      margin: 28px 0 0;
+      padding: 19px 20px;
+      border-left: 6px solid var(--amber);
+      background: rgba(255,184,62,.07);
+      color: var(--amber);
+      font-size: clamp(1.25rem, 3vw, 2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+
+    .signal-list { list-style: none; padding: 0; margin: 21px 0 0; }
+    .signal-list li { display: flex; gap: 12px; padding: 10px 0; border-top: 1px dotted #1e4d2c; color: #b7d4b8; }
+    .signal-list li::before { content: "[OK]"; color: var(--green); font-weight: 700; }
+
+    .nav-panel { margin-top: 18px; }
+    .link-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+    .link-grid a { padding: 16px; border: 1px solid var(--green-dark); background: #061109; text-decoration: none; text-transform: uppercase; }
+    .link-grid a:hover { color: var(--amber); border-color: var(--amber); }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 22px;
+      padding: 22px clamp(20px, 4vw, 48px) 28px;
+      color: #7d9380;
+      font-size: .72rem;
+      text-shadow: none;
+    }
+    footer p { max-width: 720px; margin: 0; }
+
+    @keyframes blink { 50% { opacity: .18; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .status::before, .cursor::after { animation: none; } }
+
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 14px, 1180px); margin: 9px auto; border-radius: 10px; }
+      .screen { margin: 9px; border-radius: 22px / 14px; }
+      .system-row { flex-direction: column; gap: 6px; }
+      .hero { padding-top: 48px; }
+      .panel, .panel.wide { grid-column: 1 / -1; }
+      .vehicle-grid, .link-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; }
+      .unit-id { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="hardware-bar" aria-hidden="true">
+      <span class="lamp green"></span><span class="lamp amber"></span><span class="lamp"></span>
+      SDGB Field Information Console
+      <span class="unit-id">Unit 605 / Rev. 2014</span>
+    </div>
+
+    <main class="screen">
+      <div class="system-row">
+        <span class="status">Mainframe online</span>
+        <span id="system-time">Local system time: --:--:--</span>
+      </div>
+
+      <section class="hero" aria-labelledby="terminal-title">
+        <p class="overline">Public access channel // South Dakota</p>
+        <h1 id="terminal-title">Paranormal <span>Community Unit</span></h1>
+        <p class="lead cursor">South Dakota Ghostbusters is a community and charity fan group founded in 2014. We suit up, share the fun, and use a love of movie-inspired gear to make a positive local difference.</p>
+        <div class="controls">
+          <a class="button warning" href="/">← Home / Return to main system</a>
+          <a class="button" href="#mission">Access mission files</a>
+        </div>
+      </section>
+
+      <div class="alert"><b>Notice:</b><span>This is an original fan-made information terminal. No paranormal containment procedures are stored on this system.</span></div>
+
+      <div class="grid" id="mission">
+        <article class="panel" data-file="File 01 // Mission profile">
+          <h2>Suit up. Have fun. Make a difference.</h2>
+          <p>That is the operating principle. The uniforms and equipment start conversations; the real mission is helping public events feel more memorable, welcoming, and connected to the causes behind them.</p>
+          <ul class="signal-list">
+            <li>Public community events and conventions</li>
+            <li>Charity and nonprofit partnerships</li>
+            <li>Family-friendly activities and displays</li>
+          </ul>
+        </article>
+
+        <article class="panel" data-file="File 02 // Education channel">
+          <h2>STEM signals detected</h2>
+          <p>Interactive props open the door to hands-on conversations about electronics, engineering, 3D printing, creative problem-solving, and slime chemistry. Familiar fiction becomes an approachable reason to ask how things work.</p>
+          <p>The group’s displays are built for curiosity, photos, conversation, and shared fun—not real paranormal investigations or private ghost-removal calls.</p>
+        </article>
+
+        <article class="panel wide" data-file="File 03 // Mobile response fleet">
+          <h2>Professional cars only</h2>
+          <p>The SDGB motor pool favors the unmistakable: hearses and other professional cars with the presence to turn a parking spot into an event display.</p>
+          <div class="vehicle-grid">
+            <div class="vehicle"><span class="spec">Primary vehicle</span><h3>EctoSD</h3><p>A 1988 Cadillac Eureka hearse and the group’s signature screen-inspired community vehicle.</p></div>
+            <div class="vehicle"><span class="spec">Pursuit unit</span><h3>Ecto Pursuit</h3><p>A retired police cruiser repurposed for public appearances, displays, and community fun.</p></div>
+          </div>
+          <blockquote class="quote">“If it’s a minivan, it’s not us.”</blockquote>
+        </article>
+
+        <article class="panel" data-file="File 04 // Regional coverage">
+          <h2>Sioux Empire sector</h2>
+          <p>South Dakota Ghostbusters serves Sioux Falls and communities across the Sioux Empire. “Sioux Empire” describes a region the group serves; the organization remains South Dakota Ghostbusters.</p>
+          <p>Appearances are best suited to public community events, conventions, charity partnerships, and educational activities planned with enough lead time.</p>
+        </article>
+
+        <article class="panel" data-file="File 05 // Community alliance">
+          <h2>605 Impact link active</h2>
+          <p><a href="https://605impact.org">605 Community Impact Foundation</a> is the official nonprofit partner of South Dakota Ghostbusters, connecting the group’s community presence with charitable and educational work.</p>
+          <p>Together, a themed display can become an invitation to learn about the practical work local organizations are doing for South Dakota communities.</p>
+        </article>
+      </div>
+
+      <nav class="panel wide nav-panel" aria-label="Terminal destinations" data-file="Navigation // Authorized destinations">
+        <h2>Select next system</h2>
+        <div class="link-grid">
+          <a href="/">01 // Homepage</a>
+          <a href="/community-impact/">02 // Community impact</a>
+          <a href="/sioux-empire-ghostbusters/">03 // Sioux Empire</a>
+        </div>
+      </nav>
+    </main>
+
+    <footer>
+      <p>South Dakota Ghostbusters is an independent fan-based costuming and community service organization. Ghostbusters and related marks belong to their respective owners.</p>
+      <a href="/">Return to main system ↑</a>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const clock = document.getElementById('system-time');
+      const tick = () => {
+        clock.textContent = `Local system time: ${new Date().toLocaleTimeString([], { hour12: false })}`;
+      };
+      tick();
+      window.setInterval(tick, 1000);
+    })();
+  </script>
+</body>
+</html>
